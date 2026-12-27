@@ -78,5 +78,44 @@ function clickByText(re) {
 //    the snapshot file (lists.json) is the memory — before reading a list, skip names already in it.
 //    Overview labels also include non-list buttons: keep only labels that open a page with a list id (§2).
 
+// 7. EDIT NAME, DESCRIPTION AND ICON OF THE OPEN LIST. Open the list directly:
+//    https://www.google.com/maps/@52,20,7z/data=!4m3!11m2!2s<LIST_ID>!3e3
+//    Coordinates are for a 1488x812 viewport with the side panel open; check with a screenshot first.
+async function editList({ name, description, icon }) {
+  const w = ms => new Promise(r => setTimeout(r, ms));
+  const log = [];
+  if (name) {
+    document.elementFromPoint(236, 88)?.click();          // title, clicked by position
+    await w(800);
+    const i = [...document.querySelectorAll('input')].find(e => e.offsetParent && e.maxLength === 40);
+    if (!i) return 'no name input';
+    i.focus(); i.select(); document.execCommand('insertText', false, name);
+    i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
+    await w(2500); log.push('name');
+  }
+  if (description) {
+    const d = document.querySelector('textarea[aria-label="Opis listy"], textarea[aria-label="List description"]');
+    d.focus(); d.select(); document.execCommand('insertText', false, description); d.blur();
+    await w(2500); log.push('description');
+  }
+  if (icon) {                                              // hex code points joined by "_", e.g. "1f4f8"
+    document.elementFromPoint(108, 96)?.click();           // list icon
+    await w(800);
+    [...document.querySelectorAll('div,span')]
+      .find(e => !e.children.length && /^(Wybierz ikonę|Choose icon)$/.test(e.textContent.trim()) && e.offsetParent)?.click();
+    await w(1200);
+    const b = document.querySelector(`button[role=option][data-filename="emoji_u${icon}"]`)
+           || document.querySelector(`button[role=option][data-filename="emoji_u${icon}_fe0f"]`);
+    if (!b) return log.join(',') + ' | icon not found';
+    b.scrollIntoView({ block: 'center' }); b.click(); await w(3000); log.push('icon');
+  }
+  return log.join(',');                                    // then reload and verify with readOpenList()
+}
+
+// 8. PLACES WITH YOUR PHOTOS BUT NO REVIEW: Contributions → Photos lists places newest first
+//    (each group header has class "fontTitleSmall"); Contributions → Reviews lists reviewed places.
+//    Collect names from both with a scrolling loop like §1 and diff them. The photos page loads
+//    roughly 90 places per session; continue in portions for older trips.
+
 // Length check for a proposed name, measured like the input does (UTF-16 units: an emoji counts as 2):
 //   name.length <= 40

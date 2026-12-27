@@ -63,6 +63,10 @@ Nothing is renamed or deleted in Maps until the user has approved a written plan
 | Renaming before the full read | You cannot detect duplicates you have not seen |
 | Deleting without a file copy | No undo in Maps; write the places to a file first |
 | Letting a "general" list be "Places" | Pick one generic type ("To See") and give it one icon |
+| Finding the title to edit by its text | Names with `&` or short words match other elements; click the title by position (§7) |
+| Emoji not found in the icon picker | Some codes carry a variation suffix: try `emoji_u1f6cf` and `emoji_u1f6cf_fe0f` |
+| Trusting the "Private" label right after a rename | It is a display glitch; reload and read the sharing state again |
+| Looking for unreviewed places in Google Photos | Many photos have no location and Photos recognises towns, not venues; compare Contributions → Photos with Contributions → Reviews instead (§8) |
 
 ## Red flags: stop and ask
 - About to delete a list whose places were not written to a file.
