@@ -24,8 +24,14 @@ python scripts/gmls.py plan    --lists examples/lists.example.json --config conf
 python -m pytest tests
 ```
 
-Install as a skill by copying this folder to `~/.claude/skills/google-maps-list-standardizer-editor/`.
-For a single project, copy it to `.claude/skills/` instead.
+Install with the [skills](https://skills.sh) CLI (Claude Code, Codex, Cursor and other agents):
+
+```bash
+npx skills add dobrawwwcom/google-maps-list-standardizer-editor
+```
+
+Or copy this folder to `~/.claude/skills/google-maps-list-standardizer-editor/`
+(for a single project: `.claude/skills/`).
 
 ## Snapshot format
 Each list is one object: `id`, `name`, `places`, `icon`, `description`, and optionally `private`, `deleted`,
