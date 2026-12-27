@@ -20,7 +20,8 @@ Nothing is renamed or deleted in Maps until the user has approved a written plan
 |---|---|
 | Name | `[Place] [type in language 1] \| [Place] [Type in language 2]`, e.g. `Lizbona atrakcje \| Lisbon To See` |
 | Length | **40 characters max** (the input's maxlength). Emoji count as 2. |
-| Too long | Keep the type whole. Shorten the place with one fixed abbreviation on both sides, e.g. Warszawa → WAW (IATA codes work well). |
+| Too long | Keep the type whole and shorten in this order. First drop the spaces around the bar (`Siemiatycze atrakcje\|Siemiatycze To See`), but only when the spaced version is over 40. Then shorten the place on both sides in normal case with a dot (`Siemia.`). Never invent new ALL-CAPS codes. Existing airport codes (WAW, KRK) may stay. |
+| Food | One generic type for every food list ("jedzenie \| Food"). It fits restaurants, bars and street food alike. |
 | Prefixes | No country codes (`US_`, `CY_`), no `_`, no hashtags, no emoji in the name |
 | Icon | The list's emoji icon carries the type: one type = one emoji, kept in a legend |
 | Description | ≤ 400 chars, both languages with markers (`PL: … EN: …`), no phone numbers or links |
