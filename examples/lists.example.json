@@ -1,0 +1,16 @@
+[
+ {"id": "a1", "name": "Lizbona atrakcje | Lisbon To See", "places": 14, "icon": "📸",
+  "description": "PL: Zabytki i punkty widokowe Lizbony. EN: Lisbon sights and viewpoints."},
+ {"id": "a2", "name": "PT_LIS_Sights", "places": 3, "icon": "", "description": "",
+  "proposed": {"name": "Lizbona atrakcje | Lisbon To See", "icon": "📸"}},
+ {"id": "a3", "name": "Lisbon food", "places": 0, "icon": "", "description": null,
+  "proposed": {"name": "Lizbona jedzenie | Lisbon Food", "icon": "🍽️",
+               "description": "PL: Gdzie zjeść w Lizbonie. EN: Where to eat in Lisbon."}},
+ {"id": "a4", "name": "Lizbona jedzenie | Lisbon Food", "places": 9, "icon": "🍽️",
+  "description": "PL: Gdzie zjeść w Lizbonie. EN: Where to eat in Lisbon."},
+ {"id": "a5", "name": "Krakow coffee and cakes near the old town", "places": 6, "icon": "☕",
+  "description": "Cafés. Call +48 600 100 200",
+  "proposed": {"name": "KRK kawiarnie | KRK Cafés", "icon": "☕",
+               "description": "PL: Kawiarnie przy Starym Mieście. EN: Cafés near the Old Town."}},
+ {"id": "a6", "name": "Want to go", "places": 0, "icon": ""}
+]

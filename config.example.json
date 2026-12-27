@@ -1,0 +1,19 @@
+{
+  "name_limit": 40,
+  "description_limit": 400,
+  "batch_size": 20,
+  "separator": " | ",
+  "description_markers": ["PL:", "EN:"],
+  "abbreviations": [
+    {"abbr": "WAW", "place": "Warszawa", "place_en": "Warsaw", "variants": ["Wawa"]},
+    {"abbr": "KRK", "place": "Kraków", "place_en": "Krakow"},
+    {"abbr": "LIS", "place": "Lizbona", "place_en": "Lisbon"}
+  ],
+  "legend": [
+    {"icon": "📸", "type": "sights"},
+    {"icon": "🍽️", "type": "food"},
+    {"icon": "☕", "type": "coffee"},
+    {"icon": "🏖️", "type": "beaches"},
+    {"icon": "🥾", "type": "hiking"}
+  ]
+}
